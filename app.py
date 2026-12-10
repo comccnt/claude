@@ -59,6 +59,24 @@ def divide(a: float, b: float) -> float:
     return a / b
 
 
+def modulus(a: float, b: float) -> float:
+    """Find the remainder after dividing one number by another.
+
+    Args:
+        a: The number to be divided (dividend).
+        b: The number to divide by (divisor).
+
+    Returns:
+        The remainder of a divided by b.
+
+    Raises:
+        ZeroDivisionError: If b is zero.
+    """
+    if b == 0:
+        raise ZeroDivisionError("cannot find modulus with zero")
+    return a % b
+
+
 if __name__ == "__main__":
     print("Basic Calculator")
     print("----------------")
@@ -66,6 +84,7 @@ if __name__ == "__main__":
     print(f"10 - 5  = {subtract(10, 5)}")
     print(f"10 * 5  = {multiply(10, 5)}")
     print(f"10 / 5  = {divide(10, 5)}")
+    print(f"10 % 3  = {modulus(10, 3)}")
     try:
         print(f"10 / 0  = {divide(10, 0)}")
     except ZeroDivisionError as error:
